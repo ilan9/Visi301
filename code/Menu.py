@@ -1,6 +1,7 @@
 import pygame
 from ActionMenu import Action
 from Outils import draw_money
+from Notif import Notif
 
 def upgrade_wall(direction): # Autre fichiers
     print("ameliorer le mur"+direction)
@@ -67,6 +68,8 @@ class Menu ():
         print("menu ouvert")
         open = True
         while open :
+            Notif.draw_menu()
+            Notif.draw()
             draw_money(self.window,self.piece.quantity)
             pos_souris = 0,0
             for event in pygame.event.get(): #Ecouter les évenements "uniques"
@@ -80,7 +83,11 @@ class Menu ():
             pygame.draw.rect(self.window, (215, 205, 185), [self.startx-self.buttons_size["external_margin"], self.starty-self.buttons_size["external_margin"], self.width,self.height])
             for btn in self.list_buttons:
                 if btn.id == 100:
-                    btn.change_text("Soigner la maison\n"+str(self.home.life)+"/"+str(self.home.life_max)+" + 10 PV") #Text dynamique
+                    if self.piece.quantity > 100:
+                        btn.change_text("Soigner la maison\n"+str(self.home.life)+"/"+str(self.home.life_max)+" + 10 PV pour 100$") #Text dynamique
+                        self.piece.reduce(100)
+                    else:
+                        Notif(" Vous n'avez pas asser d'argent !",0)
                 btn.draw(self.window)
                 if btn.rect.collidepoint(pos_souris):
                     btn.action()

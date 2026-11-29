@@ -13,6 +13,7 @@ from Acceuil import Acceuil
 from Draw import Draw
 from MenuTour import MenuTour
 from Outils import distance
+from Notif import Notif
 
 class Game:
     def __init__(self):
@@ -41,6 +42,9 @@ class Game:
         #carte :
         self.draw = Draw(self.window)
         self.load_map("Tiled/test_carte.tmx")
+
+        #notif:
+        Notif.window = self.window
         
         #entités et groupes :
         self.time = Time()
@@ -124,6 +128,7 @@ class Game:
                     
                 elif event.key == pygame.K_m: # Faire apparaitre un monstre
                     monster_spawner(self.group_monster, self.map_width, self.map_height, self.group_wall, self.home, self.group_wall_destructible, self.pieces)
+                    Notif("Apparition manuel de monstre",2)
                     
                 elif event.key == pygame.K_r: # Soigner la maison avec les pieces.
                     if self.pieces.quantity >= 10 :
@@ -198,6 +203,8 @@ class Game:
 
         #Vie des rempart
         self.draw.group_rampart(self.group_wall_destructible,self.camera)
+
+        Notif.draw()
 
         #debug
         debug = True

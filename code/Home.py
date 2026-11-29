@@ -1,4 +1,5 @@
 import pygame
+from Notif import Notif
 
 class Home(pygame.sprite.Sprite): # Elle doit hérite de sprite.Sprite car on veut les mettre dans un groupe
     def __init__(self,rect:pygame.rect):
@@ -10,6 +11,7 @@ class Home(pygame.sprite.Sprite): # Elle doit hérite de sprite.Sprite car on ve
 
     def hurt(self,damage): #Pour que la maison perde des PV
         self.life -= damage
+        Notif("La maison subit des dégats : "+str(self.life),1)
         if self.life <= 0 :
             print("Défaite la maison n'as plus de vie !!")
 

@@ -1,6 +1,7 @@
 import pygame
 from Outils import draw_text_bg,draw_money
 from Defense import Defense,Canon, Canon_laser
+from Notif import Notif
 
 class MenuTour():
     def __init__(self, window,piece,name, x, y, defense_group):
@@ -47,6 +48,8 @@ class MenuTour():
         self.menu = True
         while self.menu:
             self.window.blit(self.image,(300,200))
+            Notif.draw_menu()
+            Notif.draw()
             draw_money(self.window,self.piece.quantity)
             draw_text_bg(self.window,(0,0,0),pygame.Rect(0,0,0,0),str(self.name),430,472)
             for event in pygame.event.get(): #Ecouter les évenements "uniques"
@@ -65,30 +68,41 @@ class MenuTour():
                             #cree le canon ici avec self.selected ou self.choix
                             if self.selected == 1 :
                                 self.canon = Canon(self.x, self.y, 100,self)
+                                Notif("   Vous avez acheté un Canon",3)
                             else :
                                 self.canon = Canon_laser(self.x, self.y, 100,self)
+                                Notif("Vous avez acheté un Canon laser",3)
                             self.defense_group.add(self.canon)
-                            print("Le joueur a achete le canon de type :"+str(self.selected))
-                        elif self.level <4:
+                        
+                        elif self.level <4 and self.level>0:
                             if self.selected ==1:
                                 self.piece.increases(self.choix.sell[self.level-1])# Rembourse en parti
+                                Notif(" Canon vendu pour : "+str(self.choix.sell[self.level-1])+"$",3)
                                 self.level = 0
+                                self.changeButton() #Si le joueur vend un canon c'est surment pour acheter l'autre donc on présélectionne l'autre
                                 #Supprimer le canon
                                 if self.canon:
                                     self.canon.kill()
+
                                 
                             elif self.piece.quantity >= self.choix.cost[self.level]:
                                 self.piece.reduce(self.choix.cost[self.level])#Payer
+                                Notif(" Canon améliorer pour : "+str(self.choix.cost[self.level])+"$",3)
                                 self.level+=1
                                 if self.canon:
                                     self.canon.upgrade()
+                        elif self.piece.quantity < self.choix.cost[self.level]:
+                            Notif("  Vous n'avez pas asser d'argent, ",0)
 
-                        elif self.selected ==1:
-                            self.piece.increases(self.choix.sell[self.level-1])# Rembourse en parti
-                            self.level = 0
-                            #Supprimer le canon
-                            if self.canon:
-                                self.canon.kill()
+                        # elif self.selected ==1: #jE SUIS PAS SURE QUE CE SOIT UTILE
+                        #     self.piece.increases(self.choix.sell[self.level-1])# Rembourse en parti
+                        #     Notif(" Canon vendu pour : "+str(self.choix.sell[self.level-1])+"$",3)
+                        #     self.level = 0
+                        #     #Supprimer le canon
+                        #     if self.canon:
+                        #         self.canon.kill()
+
+
                             
 
             #dessin button
@@ -103,7 +117,7 @@ class MenuTour():
             elif self.level <4:
                 self.window.blit(self.choix.image,(350,300))
                 self.window.blit(self.choix.image,(546,300))
-                draw_text_bg(self.window,(255,10,10),pygame.Rect(350,350,100,20),"VENDRE"+str(self.level),360,350)
+                draw_text_bg(self.window,(255,10,10),pygame.Rect(350,350,100,20),"VENDRE",360,350)
 
                 if self.selected == 1:
                     draw_text_bg(self.window,(10, 250, 10),pygame.Rect(375,220,55,20),"+"+str(self.t2.sell[self.level-1])+"$",375,220)
