@@ -1,11 +1,11 @@
 import pygame
 import random
-from Monster import Monster
+from Monster import Monster, Golem
 
 def monster_spawner(group_monstre, map_with, map_height,list_wall,home,group_rampart, ressources): #ressource pour que le monstre puisse les drop
     x,y = random_spawn(map_with,map_height)
 
-    monster = Monster(x,y,list_wall,home,group_rampart, ressources) # Creer 1 monstre
+    monster = Golem(x,y,list_wall,home,group_rampart, ressources) # Creer 1 monstre
     group_monstre.add(monster) # L'ajoute au groupe
 
 def random_spawn(max_with,max_height):
