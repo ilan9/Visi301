@@ -24,6 +24,8 @@ class Game:
         pygame.display.set_caption("hiver")     
         self.clock = pygame.time.Clock() #.tick(60)/////// # limiter a 60 fps
         self.running = True
+
+        self.play_joystick= True
         
         #musique :
         pygame.mixer.music.load("asset/Solar Winds Horror Atmosphere.wav")
@@ -31,9 +33,10 @@ class Game:
         pygame.mixer.music.play(-1)
 
         #manette
-        pygame.joystick.init()
-        # joy = pygame.joystick.Joystick(0)
-        # joy.init()
+        if self.play_joystick:
+            pygame.joystick.init()
+            joy = pygame.joystick.Joystick(0)
+            joy.init()
 
         #écran d'acceuil :
         acceuil = Acceuil(self.window)
@@ -58,22 +61,17 @@ class Game:
         self.menu_tower_tab = []
         
         self.player = Player(
-            350, 350, self.map_width, self.map_height, self.group_wall, self.group_monster, self.group_wall_destructible, self.group_wood, self.group_stone, self.time
+            350, 350, self.map_width, self.map_height, self.group_wall, self.group_monster, self.group_wall_destructible,
+            self.group_wood, self.group_stone, self.time,self.play_joystick
         )
         self.pieces = Ressources()
         self.menu = Menu(self.window, self.pieces, self.group_wall_destructible, self.player, self.home)
 
 
-        self.menu_tower_tab.append( MenuTour(self.window,self.pieces,"Tour Nord-Ouest", 577, 734, self.defense_group))
-        self.menu_tower_tab.append( MenuTour(self.window,self.pieces,"Tour Nord-Est",1152, 734, self.defense_group))
-        self.menu_tower_tab.append( MenuTour(self.window,self.pieces,"Tour Sud-Ouest", 577, 1246, self.defense_group))
-        self.menu_tower_tab.append( MenuTour(self.window,self.pieces,"Tour Sud-Est",1152, 1246, self.defense_group))
-        
-        #defense :
-        #self.defense_group.add(Canon(577, 734, 100))
-        # self.defense_group.add(Canon(1152, 734, 100))
-        # self.defense_group.add(Canon(577, 1246, 100))
-        # self.defense_group.add(Canon(1152, 1246, 100))
+        self.menu_tower_tab.append( MenuTour(self.window,self.pieces,"Tour Nord-Ouest", 577, 734, self.defense_group,self.play_joystick))
+        self.menu_tower_tab.append( MenuTour(self.window,self.pieces,"Tour Nord-Est",1152, 734, self.defense_group,self.play_joystick))
+        self.menu_tower_tab.append( MenuTour(self.window,self.pieces,"Tour Sud-Ouest", 577, 1246, self.defense_group,self.play_joystick))
+        self.menu_tower_tab.append( MenuTour(self.window,self.pieces,"Tour Sud-Est",1152, 1246, self.defense_group,self.play_joystick))
         
         #spawn :
         self.last_spawn_time = 0
@@ -118,8 +116,32 @@ class Game:
             
             if event.type == pygame.QUIT:
                 self.running = False # Pour quitter proprement
+
+            #Touche du joystick
+            if self.play_joystick:
                 
-            elif event.type == pygame.KEYDOWN: # Detecter TOUTES les touches pressées
+                if event.type==pygame.JOYBUTTONDOWN: # Detecter TOUTES les touches pressées
+                    msg = f"Bouton {event.button}"
+                    print(msg)
+                    if event.button == 3:
+                        self.running = False
+
+                    elif event.button == 0: # Soigner les murs avec les pieces.
+                        if self.pieces.quantity >= 10 :
+                            for rampart in self.group_wall_destructible:
+                                rampart.healing(2)
+                            self.pieces.quantity -= 10
+                            Notif("   Mur soigné: -10$",4)
+
+                    elif event.button == 4:
+                        self.menu.open_menu()
+                    elif event.button==5:
+                        tower_menu = distance(self.menu_tower_tab,self.player.rect.x,self.player.rect.y)
+                        if tower_menu:
+                            tower_menu.run()
+
+            #Touches du clavier
+            if event.type == pygame.KEYDOWN: # Detecter TOUTES les touches pressées
                 if event.key == pygame.K_p: # Changer de phase
                     self.time.change_phase() # Cf: Time.py
                     
@@ -134,32 +156,21 @@ class Game:
                     if self.pieces.quantity >= 10 :
                         self.home.healing(10)
                         self.pieces.quantity -= 10
-
                 elif event.key == pygame.K_w: # Soigner les murs avec les pieces.
                     if self.pieces.quantity >= 10 :
                         for rampart in self.group_wall_destructible:
                             rampart.healing(2)
                         self.pieces.quantity -= 10
-
-                elif event.key == pygame.K_c: # Améliorer les tours (plus tard avec les canons)
-                    if self.pieces.quantity >= 10 :
-                        for canon in self.defense_group:
-                            canon.upgrade()
-                        self.pieces.quantity -= 10
-                    
-                elif event.key == pygame.K_F11: #Mettre en plein écran
-                    pygame.display.toggle_fullscreen()
-
                 elif event.key == pygame.K_e:
                     self.menu.open_menu()
-                elif event.key == pygame.K_t:
+                elif event.key == pygame.K_t :
                     tower_menu = distance(self.menu_tower_tab,self.player.rect.x,self.player.rect.y)
                     if tower_menu:
                         tower_menu.run()
      
     def update_spawns(self, current_time):
         if self.time.phase % 2 == 0 :
-            delay = self.base_spawn_delay / (1.1**(self.time.phase/2)) # Une formule pour que les monstres apparaissent de plus en plus vite en avancant dans les phases.
+            delay = self.base_spawn_delay / (1.5**(self.time.phase/2)) # Une formule pour que les monstres apparaissent de plus en plus vite en avancant dans les phases.
         
             if current_time - self.last_spawn_time  >= delay :
                 monster_spawner(self.group_monster, self.map_width, self.map_height, self.group_wall, self.home, self.group_wall_destructible, self.pieces)

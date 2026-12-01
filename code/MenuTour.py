@@ -4,11 +4,12 @@ from Defense import Defense,Canon, Canon_laser
 from Notif import Notif
 
 class MenuTour():
-    def __init__(self, window,piece,name, x, y, defense_group):
+    def __init__(self, window,piece,name, x, y, defense_group,play_joystick):
         self.x = x
         self.y = y
         self.defense_group = defense_group
         self.canon:Defense = None
+        self.play_joystick = play_joystick
         
         self.window = window
         self.piece = piece
@@ -55,12 +56,57 @@ class MenuTour():
             for event in pygame.event.get(): #Ecouter les évenements "uniques"
                 if event.type == pygame.QUIT:
                     pygame.quit() # fermer la window pygame
-                elif event.type == pygame.KEYDOWN: # Detecter TOUTES les touches pressées
+
+                if self.play_joystick:
+                    print("ici")
+                    if event.type== pygame.JOYBUTTONDOWN: # Detecter TOUTES les touches pressées
+                        msg = f"Bouton {event.button}"
+                        print(msg)
+                        if event.button == 6 or event.button == 7:
+                            self.changeButton()
+                        elif event.button==5:
+                            self.menu = False
+                        elif event.button==1 :#RETURN=ENTER   l'utilisateur fait un choix ici
+                            if self.level == 0 and self.piece.quantity >= self.choix.cost[self.level]:
+                                self.piece.reduce(self.choix.cost[self.level])#Payer
+                                self.level+=1
+
+                                #cree le canon ici avec self.selected ou self.choix
+                                if self.selected == 1 :
+                                    self.canon = Canon(self.x, self.y, 100,self)
+                                    Notif("   Vous avez acheté un Canon",3)
+                                else :
+                                    self.canon = Canon_laser(self.x, self.y, 100,self)
+                                    Notif("Vous avez acheté un Canon laser",3)
+                                self.defense_group.add(self.canon)
+                            
+                            elif self.level <4 and self.level>0:
+                                if self.selected ==1:
+                                    self.piece.increases(self.choix.sell[self.level-1])# Rembourse en parti
+                                    Notif(" Canon vendu pour : "+str(self.choix.sell[self.level-1])+"$",3)
+                                    self.level = 0
+                                    self.changeButton() #Si le joueur vend un canon c'est surment pour acheter l'autre donc on présélectionne l'autre
+                                    #Supprimer le canon
+                                    if self.canon:
+                                        self.canon.kill()
+
+                                    
+                                elif self.piece.quantity >= self.choix.cost[self.level]:
+                                    self.piece.reduce(self.choix.cost[self.level])#Payer
+                                    Notif(" Canon améliorer pour : "+str(self.choix.cost[self.level])+"$",3)
+                                    self.level+=1
+                                    if self.canon:
+                                        self.canon.upgrade()
+                            elif self.piece.quantity < self.choix.cost[self.level]:
+                                Notif("  Vous n'avez pas asser d'argent, ",0)
+
+                #clavier
+                if event.type == pygame.KEYDOWN : # Detecter TOUTES les touches pressées
                     if event.key == pygame.K_LEFT or event.key == pygame.K_RIGHT:
                         self.changeButton()
                     elif event.key == pygame.K_e or event.key == pygame.K_ESCAPE:
                         self.menu = False
-                    elif event.key == pygame.K_RETURN :#RETURN=ENTER   l'utilisateur fait un choix ici
+                    elif event.key == pygame.K_RETURN:#RETURN=ENTER   l'utilisateur fait un choix ici
                         if self.level == 0 and self.piece.quantity >= self.choix.cost[self.level]:
                             self.piece.reduce(self.choix.cost[self.level])#Payer
                             self.level+=1
@@ -93,15 +139,6 @@ class MenuTour():
                                     self.canon.upgrade()
                         elif self.piece.quantity < self.choix.cost[self.level]:
                             Notif("  Vous n'avez pas asser d'argent, ",0)
-
-                        # elif self.selected ==1: #jE SUIS PAS SURE QUE CE SOIT UTILE
-                        #     self.piece.increases(self.choix.sell[self.level-1])# Rembourse en parti
-                        #     Notif(" Canon vendu pour : "+str(self.choix.sell[self.level-1])+"$",3)
-                        #     self.level = 0
-                        #     #Supprimer le canon
-                        #     if self.canon:
-                        #         self.canon.kill()
-
 
                             
 

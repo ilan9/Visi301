@@ -2,7 +2,8 @@ import pygame
 from Outils import decoup_image
 
 class Player(pygame.sprite.Sprite) :
-    def __init__(self,x,y,border_x,border_y,list_wall, group_monster, group_rampart,group_wood,group_stone,time):
+    def __init__(self,x,y,border_x,border_y,list_wall, group_monster, group_rampart,
+                 group_wood,group_stone,time,play_joystick):
         super().__init__()
         self.health = 500
         self.max_health = 500
@@ -10,6 +11,8 @@ class Player(pygame.sprite.Sprite) :
         self.cooldown = 1000
         self.velocity = 3
         self.damage = 5
+
+        self.play_joystick = play_joystick
 
         self.joy_ax=0
         self.joy_ax1=0
@@ -63,8 +66,9 @@ class Player(pygame.sprite.Sprite) :
 
     def update(self) :
         key = pygame.key.get_pressed()
-        #self.joy_ax = pygame.joystick.Joystick(0).get_axis(0)
-        #self.joy_ax1 = pygame.joystick.Joystick(0).get_axis(1)
+        if self.play_joystick:
+            self.joy_ax = pygame.joystick.Joystick(0).get_axis(0)
+            self.joy_ax1 = pygame.joystick.Joystick(0).get_axis(1)
         #print("axes0",self.joy_ax)
         #print("axes1",self.joy_ax1)
 
