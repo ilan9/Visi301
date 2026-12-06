@@ -1,4 +1,5 @@
 # Gérer le temps, les phases...
+from Notif import Notif
 
 import pygame
 
@@ -23,23 +24,23 @@ class Time:
         self.day = self.phase % 2 == 1 
         if self.day:
             self.day_phase = "Jour"
-            #self.inv = self.inv*-1
+            self.opacity = 0
+            Notif("    Phase Jour",3)
         else:
             self.day_phase = "Nuit"
+            self.opacity = 150
+            Notif("    Phase Nuit",1)
         
         self.tem = True
         
 
     def update(self):
         self.time = pygame.time.get_ticks() - self.time_start
-        if self.time//1000 > 15 and self.tem :
-            self.tem = False
-            self.inv = self.inv*-1
+ 
         if self.time > self.time_phase:
             self.change_phase()
             self.time_start = pygame.time.get_ticks()
-        
-        self.timer()
+
 
     def timer(self):
         if pygame.time.get_ticks() - self.time_change > 1000 :

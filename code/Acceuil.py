@@ -62,3 +62,25 @@ class Acceuil ():
     def quitter(self):
         self.acceuil = False
         pygame.quit()
+
+
+class Ecran_Mort(Acceuil) :
+    def __init__(self, window):
+        super().__init__(window)
+
+        self.window = window
+        self.acceuil = True
+
+        self.image = pygame.Surface((1100*2,600*2)) #Obligé de mettre *2 pour le mode fullscreen 
+        self.image.fill((60,0,0))
+
+        self.play = Button(1,450,250,200,60,"Acceuil",lambda : self.go_acceuil())
+        self.quit = Button(2,450,340,200,60,"QUITTER",lambda : self.quitter())
+
+        self.background_color = (230, 240, 255, 100)
+        self.text_color = (15, 20, 40)
+        self.Hbackground_color = (10, 15, 30, 150)
+        self.Htext_color = (200, 240, 255)
+
+    def go_acceuil(self):
+        self.acceuil = False

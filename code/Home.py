@@ -15,7 +15,6 @@ class Home(pygame.sprite.Sprite): # Elle doit hérite de sprite.Sprite car on ve
         if self.life <= 0 :
             print("Défaite la maison n'as plus de vie !!")
 
-
     def healing(self,heal): # Pour que la maison gagne des PV
         if self.life > 0:
             self.life += heal
