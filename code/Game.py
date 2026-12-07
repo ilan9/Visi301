@@ -64,7 +64,7 @@ class Game:
             self.group_wood, self.group_stone, self.time,self.play_joystick
         )
         self.pieces = Ressources()
-        self.menu = Menu(self.window, self.pieces, self.group_wall_destructible, self.player, self.home)
+        self.menu = Menu(self.window, self.pieces,self.group_all_ramparts, self.player, self.home)
         self.tuto = Tuto(self.window)
 
 
@@ -88,6 +88,7 @@ class Game:
 
         self.group_wall = pygame.sprite.Group()
         self.group_wall_destructible = pygame.sprite.Group()
+        self.group_all_ramparts = pygame.sprite.Group() #Contient les rampart vivant et mort pour les réanimer
         self.group_wood = pygame.sprite.Group()
         self.group_stone = pygame.sprite.Group()
         self.wood = Ressources()
@@ -105,6 +106,7 @@ class Game:
                 wall_destructible = Wall_destructible(pygame.Rect(layer.x,layer.y,layer.width,layer.height),layer,self.tmx_data, self.group_wall, self.group_wall_destructible)
                 self.group_wall_destructible.add(wall_destructible)
                 self.group_wall.add(wall_destructible)
+                self.group_all_ramparts.add(wall_destructible)
             elif layer.type == "Wood":
                 farm_wood = Farm(pygame.Rect(layer.x,layer.y,layer.width,layer.height), self.wood)
                 self.group_wood.add(farm_wood)
@@ -238,6 +240,7 @@ class Game:
         pygame.display.flip()
         
     def run(self) :
+        Notif("Presse ECHAP ",0)
         while self.running :
             self.events()
             self.update()

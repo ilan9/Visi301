@@ -54,6 +54,10 @@ class Acceuil ():
             self.quit.draw(calque,background=quit_background,color_text=quit_text)
             self.window.blit(calque, (0, 0))
 
+            #Pour l'ecran de mort
+            if hasattr(self, "info"): #si il possede l'attribut info c'est l'ecran de mort
+                self.window.blit(self.info,(150,150))
+
             pygame.display.flip()
 
     def jouer(self):
@@ -65,14 +69,30 @@ class Acceuil ():
 
 
 class Ecran_Mort(Acceuil) :
-    def __init__(self, window):
+    def __init__(self, window, score):
         super().__init__(window)
 
         self.window = window
         self.acceuil = True
 
-        self.image = pygame.Surface((1100*2,600*2)) #Obligé de mettre *2 pour le mode fullscreen 
-        self.image.fill((60,0,0))
+        image = pygame.image.load("asset/mort.jpg").convert_alpha()
+        self.image = pygame.transform.scale(image, (1100, 600))
+
+
+
+        police = pygame.font.SysFont("arial", 36, bold=True)
+        msg = "Vous avez survécu " +str(score//2-1)+" vagues !!"
+
+        # Faire une ombre
+        ombre = police.render(msg, True, (15, 20, 40))
+        ombre_rect = ombre.get_rect(center=(window.get_width() // 2 + 2, 195 + 2))
+        self.image.blit(ombre, ombre_rect)
+
+        #le texte
+        info = police.render(msg, True, (240, 244, 248))
+        info_rect = info.get_rect(center=(window.get_width() // 2, 195))
+        self.image.blit(info, info_rect)
+
 
         self.play = Button(1,450,250,200,60,"Acceuil",lambda : self.go_acceuil())
         self.quit = Button(2,450,340,200,60,"QUITTER",lambda : self.quitter())

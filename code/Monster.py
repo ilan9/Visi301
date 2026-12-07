@@ -189,7 +189,8 @@ class Golem(Monster) :
 
     def dead(self):
         self.kill()
-        self.pieces.increases(20)
+        if self.ok_piece:
+            self.pieces.increases(20)
     
 
     def play_animations(self):

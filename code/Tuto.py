@@ -7,7 +7,6 @@ class Tuto:
         self.image = pygame.transform.scale(self.image, (600, 450))
         self.running:bool
         self.window = window
-        self.run()
 
     def run(self):
         self.running = True

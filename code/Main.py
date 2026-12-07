@@ -17,8 +17,9 @@ while True:
     game = Game(window,running,play_joystick)
 
     game.run()
+    score = game.time.phase
 
     print("finn")
 
-    mort = Ecran_Mort(window)
+    mort = Ecran_Mort(window,score)
     mort.run()

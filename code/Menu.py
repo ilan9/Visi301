@@ -10,7 +10,7 @@ class Menu ():
     def __init__(self,window,pieces,group_rampart,player,home):
 
         self.window = window
-        self.nbr_column = 4
+        self.nbr_column = 2
         self.nbr_buttons = 0
         self.buttons_size = {"width":120,
                              "height":80,
@@ -30,6 +30,7 @@ class Menu ():
 
         self.home = home
         self.piece = pieces
+        self.player = player
         self.action = Action(window,pieces,group_rampart,player,home)
         
         self.list_buttons = self.create_buttons()
@@ -38,11 +39,13 @@ class Menu ():
     def create_buttons(self): # Creer les bouttons aux bonnes coordonnées
         list_buttons = []
         buttons_to_create = [
-            #{"text": "Soigner la maison\n +10 PV", "action": lambda: self.action.healing_home()}, # lambda => permet de stocker des fonction et non leur resultats
-            {"text": "Ameliorer\ntous les murs: -140$\n", "action": lambda : self.action.upgrade_all_rampart(self.group_rampart)},
-            # {"text": "Ameliorer mur\nOuest: -50$\n"+str(self.rampart["Mur Ouest"].life)+"/"+str(self.rampart["Mur Ouest"].life_max), "action": lambda : self.action.upgrade_rampart(self.rampart["Mur Ouest"])},
-            # {"text": "Ameliorer mur\nEst: -50$\n"+str(self.rampart["Mur Est"].life)+"/"+str(self.rampart["Mur Est"].life_max), "action": lambda : self.action.upgrade_rampart(self.rampart["Mur Est"])},
-            # {"text": "Ameliorer mur\nSud: -50$\n"+str(self.rampart["Mur Sud"].life)+"/"+str(self.rampart["Mur Sud"].life_max), "action": lambda : self.action.upgrade_rampart(self.rampart["Mur Sud"])},
+            {"text": "Soigner la\nmaison: +10 PV\nCoute 20$\n", "action": lambda: self.action.healing_home()}, # lambda => permet de stocker des fonction et non leur resultats
+            {"text": "Ameliorer\ntous les murs:\n -140$\n", "action": lambda : self.action.upgrade_all_ramparts(self.group_rampart)},
+            {"text": "Soigner\ntous les murs:\n -80$\n", "action": lambda : self.action.heal_all_ramparts(self.group_rampart)},
+            {"text": "Reconstruire\ntous les murs:\n -300$\n", "action": lambda : self.action.resurect_all_rampart(self.group_rampart)},
+            {"text": "Accélerer\n le joueur\n -50$", "action": lambda : self.action.accelerate_player(self.player)},
+            {"text": "Soigner\n le joueur\n -50$", "action": lambda : self.action.health_player(self.player)}
+
             #Text dynamique plus bas
 
 
@@ -68,8 +71,7 @@ class Menu ():
         print("menu ouvert")
         open = True
         while open :
-            Notif.draw_menu()
-            Notif.draw()
+            Notif.draw(menu=True)
             draw_money(self.window,self.piece.quantity)
             pos_souris = 0,0
             for event in pygame.event.get(): #Ecouter les évenements "uniques"
@@ -80,14 +82,10 @@ class Menu ():
                     # Ajouter le survol de la souris
 
             #dessiner les bouttons et voir si il sont cliquer
-            pygame.draw.rect(self.window, (215, 205, 185), [self.startx-self.buttons_size["external_margin"], self.starty-self.buttons_size["external_margin"], self.width,self.height])
+            pygame.draw.rect(self.window, (15, 23, 42), [self.startx-self.buttons_size["external_margin"], self.starty-self.buttons_size["external_margin"], self.width,self.height])
+            pygame.draw.rect(self.window, (56, 189, 248), [self.startx-self.buttons_size["external_margin"], self.starty-self.buttons_size["external_margin"], self.width,self.height],2)
             for btn in self.list_buttons:
-                if btn.id == 100:
-                    if self.piece.quantity > 100:
-                        btn.change_text("Soigner la maison\n"+str(self.home.life)+"/"+str(self.home.life_max)+" + 10 PV pour 100$") #Text dynamique
-                        self.piece.reduce(100)
-                    else:
-                        Notif(" Vous n'avez pas asser d'argent !",0)
+
                 btn.draw(self.window)
                 if btn.rect.collidepoint(pos_souris):
                     btn.action()
@@ -102,17 +100,18 @@ class Button ():
         self.text = text
         self.action = action
         self.id = id
+        self.police = pygame.font.SysFont("arial", 16, bold=True)
 
-    def draw(self,window,background = (70, 45, 30),color_text = (245, 240, 225)):
-        police = pygame.font.Font(None, 20)
+    def draw(self,window,background = (30, 58, 95),color_text = (240, 244, 248)):
+        
         pygame.draw.rect(window,background, self.rect)
 
         lignes = self.text.split("\n")
-        hauteur_l = police.get_linesize()
+        hauteur_l = self.police.get_linesize()
 
         y = self.rect.centery - (len(lignes)*hauteur_l)//2 + hauteur_l//2
         for i, ligne in enumerate(lignes):
-            text = police.render(ligne, True, color_text)
+            text = self.police.render(ligne, True, color_text)
             y += i * hauteur_l
             texte_rect = text.get_rect(center=(self.rect.centerx,y)) #dessiner au centre
             window.blit(text, texte_rect)

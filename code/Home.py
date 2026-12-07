@@ -46,8 +46,6 @@ class Wall_destructible(pygame.sprite.Sprite): # Elle doit hérite de sprite.Spr
             self.life -= damage
             if self.life <= 0 :
                 self.dead()
-            else:
-                self.life -=1
     
     def healing(self,heal):
         if self.life > 0:
@@ -62,9 +60,8 @@ class Wall_destructible(pygame.sprite.Sprite): # Elle doit hérite de sprite.Spr
     def resurrect(self): # Ajouter un boutton ? un menu ? une case ? 
         self.group_wall.add(self) # Ajouter au groupe qui gere les collision de passage
         self.group_rampart.add(self) # Ajouter au groupe qui gere les attaques
-        self.life = self.life_max
+        self.life = self.life_max//3
         self.layer_carte.visible = True
-        # Non testé
 
 
 
