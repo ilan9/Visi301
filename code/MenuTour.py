@@ -49,8 +49,7 @@ class MenuTour():
         self.menu = True
         while self.menu:
             self.window.blit(self.image,(300,200))
-            Notif.draw_menu()
-            Notif.draw()
+            Notif.draw(menu=True)
             draw_money(self.window,self.piece.quantity)
             draw_text_bg(self.window,(0,0,0),pygame.Rect(0,0,0,0),str(self.name),430,472)
             for event in pygame.event.get(): #Ecouter les évenements "uniques"

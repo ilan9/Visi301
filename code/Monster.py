@@ -50,6 +50,8 @@ class Monster(pygame.sprite.Sprite) :
         self.image = self.anim[self.anim_type][self.anim_progress]
         self.rect = self.image.get_rect()
 
+        self.ok_piece = True #Pour que l'on puisse decider si le joueur recoit ses pieces. ex: si les monstre meurt du jour => on ne donne pas de piece
+
 
     def motion_calcul(self,posstart_x,posstart_y):# Calcul du mouvement du monstre 1 seul fois 
         posstart_x = self.rect.x
@@ -128,15 +130,17 @@ class Monster(pygame.sprite.Sprite) :
         if self.health <= 0:
             self.dead_anim()
 
-    def dead_anim(self):
+    def dead_anim(self,pieces_o=True):
         if self.anim_type != "dead":
             self.anim_type = "dead" # Animation encore plus prioritaire
             self.anim_progress = 0
             self.anmimation_in_progress = True
+            self.ok_piece = pieces_o
 
     def dead(self):
         self.kill()
-        self.pieces.increases(5)
+        if self.ok_piece:
+            self.pieces.increases(5)
     
 
     def play_animations(self):
@@ -185,7 +189,8 @@ class Golem(Monster) :
 
     def dead(self):
         self.kill()
-        self.pieces.increases(20)
+        if self.ok_piece:
+            self.pieces.increases(20)
     
 
     def play_animations(self):

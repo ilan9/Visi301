@@ -18,14 +18,16 @@ def decoup_image(chemin_image_animation, witdh,height,nbrimage_x, nbrimage_y, re
     return animation
 
 
-def draw_text_bg(window,color_bg,bg_rect:pygame.Rect,text,x,y,color_text=(255,255,255),bg=True,bd=False,color_bd=(0,0,0),text_size=30):
+def draw_text_bg(window,color_bg,bg_rect:pygame.Rect,text,x,y,color_text=(255,255,255),bg=True,bd=False,color_bd=(0,0,0),text_size=30,notif=False):
     if bd and bg:
         pygame.draw.rect(window,color_bg,bg_rect,0,10)
         pygame.draw.rect(window,color_bd,bg_rect,1,10)
     elif bg:
         pygame.draw.rect(window,color_bg,bg_rect)
-        
-    info = pygame.font.Font(None, text_size).render(text,True,color_text)
+    if notif:
+        info = pygame.font.SysFont("Arial", text_size,bold=True).render(text,True,color_text)
+    else:
+        info = pygame.font.Font(None, text_size).render(text,True,color_text)
     window.blit(info,(x,y))
 
 def draw_money(window,money):
