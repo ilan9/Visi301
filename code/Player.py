@@ -66,9 +66,9 @@ class Player(pygame.sprite.Sprite) :
 
     def update(self) :
         key = pygame.key.get_pressed()
-        if self.play_joystick:
-            self.joy_ax = pygame.joystick.Joystick(0).get_axis(0)
-            self.joy_ax1 = pygame.joystick.Joystick(0).get_axis(1)
+        #if self.play_joystick:
+            #self.joy_ax = pygame.joystick.Joystick(0).get_axis(0)
+            #self.joy_ax1 = pygame.joystick.Joystick(0).get_axis(1)
         #print("axes0",self.joy_ax)
         #print("axes1",self.joy_ax1)
 

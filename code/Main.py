@@ -5,7 +5,7 @@ from Time import Time
 from Player import Player
 from Camera import Camera
 from Home import Home, Wall, Wall_destructible
-from Spawner import monster_spawner
+from Spawner import monster_spawner, golem_spawner
 from Ressources import Ressources, Farm
 from Defense import Boulet, Laser, Canon, Canon_laser
 from Menu import Menu
@@ -33,10 +33,10 @@ class Game:
         pygame.mixer.music.play(-1)
 
         #manette
-        if self.play_joystick:
-            pygame.joystick.init()
-            joy = pygame.joystick.Joystick(0)
-            joy.init()
+        #if self.play_joystick:
+            #pygame.joystick.init()
+            #joy = pygame.joystick.Joystick(0)
+            #joy.init()
 
         #écran d'acceuil :
         acceuil = Acceuil(self.window)
@@ -174,6 +174,7 @@ class Game:
         
             if current_time - self.last_spawn_time  >= delay :
                 monster_spawner(self.group_monster, self.map_width, self.map_height, self.group_wall, self.home, self.group_wall_destructible, self.pieces)
+                golem_spawner(self.group_monster, self.map_width, self.map_height, self.group_wall, self.home, self.group_wall_destructible, self.pieces)
                 self.last_spawn_time = current_time
                 
     def check_collisions(self) :

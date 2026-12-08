@@ -1,1 +1,2 @@
-# School project
+# Avoir pygame
+
