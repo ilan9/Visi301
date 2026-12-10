@@ -75,7 +75,7 @@ class Game:
         
         #spawn :
         self.last_spawn_time = 0
-        self.base_spawn_delay = 1000
+        self.base_spawn_delay = 1800
         
         #debug SERT A RIEN POUR L'INSTANT :
         self.debug = True
@@ -169,13 +169,21 @@ class Game:
                         tower_menu.run()
      
     def update_spawns(self, current_time):
-        if self.time.phase % 2 == 0 :
-            delay = self.base_spawn_delay / (1.5**(self.time.phase/2)) # Une formule pour que les monstres apparaissent de plus en plus vite en avancant dans les phases.
-        
-            if current_time - self.last_spawn_time  >= delay :
-                monster_spawner(self.group_monster, self.map_width, self.map_height, self.group_wall, self.home, self.group_wall_destructible, self.pieces)
-                golem_spawner(self.group_monster, self.map_width, self.map_height, self.group_wall, self.home, self.group_wall_destructible, self.pieces)
-                self.last_spawn_time = current_time
+        if self.time.phase % 2 == 0:  # Pendant la nuit
+            if (self.time.phase // 2) % 2 == 1:
+                delay = self.base_spawn_delay / (1.15 ** (self.time.phase / 2))
+                if current_time - self.last_spawn_time >= delay:
+                    monster_spawner(self.group_monster, self.map_width, self.map_height, self.group_wall, self.home, self.group_wall_destructible, self.pieces)
+                    self.last_spawn_time = current_time
+            else:
+                # Nuit paire
+                delay = (self.base_spawn_delay * 2.5) / (1.15 ** (self.time.phase / 2))
+                if current_time - self.last_spawn_time >= delay:
+                    golem_spawner(self.group_monster, self.map_width, self.map_height, self.group_wall, self.home, self.group_wall_destructible, self.pieces)
+                    self.last_spawn_time = current_time
+        else:
+            for monster in self.group_monster.sprites():
+                monster.dead_anim(False)
                 
     def check_collisions(self) :
         for boulet in self.projectiles_group :

@@ -26,7 +26,7 @@ class Wall_destructible(pygame.sprite.Sprite): # Elle doit hérite de sprite.Spr
     def __init__(self, rect, layer_obj, tmx_data, group_wall:pygame.sprite.Group, group_rampart:pygame.sprite.Group):
         super().__init__()
         self.rect = rect
-        self.life_max = 100
+        self.life_max = 150
         self.life = self.life_max 
         # Ajouter le level et fdaire varier vie max
 

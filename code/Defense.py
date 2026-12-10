@@ -45,8 +45,8 @@ class Canon(Defense) :
         self.level  = 1
         self.max_level = 5
         self.last_shoot_time = 0
-        self.shoot_delay = 1500
-        self.portee = 450
+        self.shoot_delay = 1200
+        self.portee = 420
         
         self.type_munition = Boulet
         
@@ -159,7 +159,7 @@ class Canon(Defense) :
         if self.level<self.max_level:
             self.level+=1
             self.images = decoup_image(self.list_images[self.level-1], self.im_width, self.im_height, self.nb_frames, 1)
-            self.shoot_delay -=250
+            self.shoot_delay -=200
             self.image = pygame.transform.rotate(self.images[self.current_frame], self.angle)
         
 class Canon_laser(Canon) :
@@ -183,8 +183,15 @@ class Canon_laser(Canon) :
         self.max_level = 4
         self.type_munition = Laser
         
-        self.shoot_delay = 4000
-        self.portee = 250
+        self.shoot_delay = 2200
+        self.portee = 320
+        
+    def upgrade(self):
+        if self.level<self.max_level:
+            self.level+=1
+            self.images = decoup_image(self.list_images[self.level-1], self.im_width, self.im_height, self.nb_frames, 1)
+            self.shoot_delay -=300
+            self.image = pygame.transform.rotate(self.images[self.current_frame], self.angle)
     
 class Projectiles(pygame.sprite.Sprite) :
     """Cette classe gère les différents types de projectiles."""
@@ -214,8 +221,8 @@ class Boulet(Projectiles) :
         self.pos_x = self.rect.x
         self.pos_y = self.rect.y
         
-        self.velocity = 10
-        self.damage = 10 
+        self.velocity = 12
+        self.damage = 20 
         
 class Laser(Projectiles) :
     def __init__(self, x, y, direction_x, direction_y):
@@ -228,5 +235,5 @@ class Laser(Projectiles) :
         self.pos_x = self.rect.x
         self.pos_y = self.rect.y
         
-        self.velocity = 5
-        self.damage = 5 
+        self.velocity = 16
+        self.damage = 15 

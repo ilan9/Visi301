@@ -5,7 +5,7 @@ from Time import Time
 from Player import Player
 from Camera import Camera
 from Home import Home, Wall, Wall_destructible
-from Spawner import monster_spawner
+from Spawner import golem_spawner, monster_spawner
 from Ressources import Ressources, Farm
 from Defense import Boulet, Laser, Canon, Canon_laser
 from Menu import Menu
@@ -77,6 +77,7 @@ class Game:
         #spawn :
         self.last_spawn_time = 0
         self.base_spawn_delay = 1000
+        
         
         #debug SERT A RIEN POUR L'INSTANT :
         self.debug = False
@@ -174,16 +175,24 @@ class Game:
                     self.tuto.run() #Ouvrir le tuto
      
     def update_spawns(self, current_time):
-        if self.time.day : #si il fait jour on tue les monstre
-            for monstre in self.group_monster.sprites():
-                monstre.dead_anim(False)
-        else:
-            delay = self.base_spawn_delay / (1.5**(self.time.phase/2)) # Une formule pour que les monstres apparaissent de plus en plus vite en avancant dans les phases.
-        
-            if current_time - self.last_spawn_time  >= delay :
-                monster_spawner(self.group_monster, self.map_width, self.map_height, self.group_wall, self.home, self.group_wall_destructible, self.pieces)
-                self.last_spawn_time = current_time
-                
+        if self.time.phase % 2 == 0:
+            # Nuit 1 : Zombies
+            # Nuit 2 : Golems
+            if (self.time.phase // 2) % 2 == 1:
+                delay = self.base_spawn_delay / (1.15 ** (self.time.phase / 2))
+                if current_time - self.last_spawn_time >= delay:
+                    monster_spawner(self.group_monster, self.map_width, self.map_height, self.group_wall, self.home, self.group_wall_destructible, self.pieces)
+                    self.last_spawn_time = current_time
+            else:
+                # Les Golems sont beaucoup plus résistants : on espace 2,5x plus leur apparition
+                delay = (self.base_spawn_delay * 2.5) / (1.15 ** (self.time.phase / 2))
+                if current_time - self.last_spawn_time >= delay:
+                    golem_spawner(self.group_monster, self.map_width, self.map_height, self.group_wall, self.home, self.group_wall_destructible, self.pieces)
+                    self.last_spawn_time = current_time
+        else :
+            for monster in self.group_monster.sprites():
+                monster.dead_anim(False)
+                       
     def check_collisions(self) :
         for boulet in self.projectiles_group :
             hurt_monsters = pygame.sprite.spritecollide(boulet, self.group_monster, False)

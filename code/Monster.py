@@ -4,11 +4,11 @@ from Outils import decoup_image
 class Monster(pygame.sprite.Sprite) :
     def __init__(self,x,y,group_wall,home, group_rampart, pieces):
         super().__init__()
-        self.health = 10
-        self.max_health = 10
+        self.health = 20
+        self.max_health = 20
         self.last_time_hit = 0 #la dernière fois que le monstre a attaqué pour la gestion des coups.
-        self.velocity = 0.6
-        self.damage = 1
+        self.velocity = 0.8
+        self.damage = 2
         self.cooldown = 1000 #1s entre chaque coup 
         
         image = self.image = pygame.image.load('asset/zombie.png') #L'image de nos monstres #ne pas enlever, sert de preset pour le calcul de rect
@@ -162,16 +162,16 @@ class Monster(pygame.sprite.Sprite) :
 class Golem(Monster) :
     def __init__(self,x,y,group_wall,home, group_rampart, pieces ):
         super().__init__(x,y,group_wall,home, group_rampart, pieces )
-        self.health = 100
-        self.max_health = 100
-        self.velocity = 0.3
-        self.damage = 3
-        self.cooldown = 1000 #1s entre chaque coup 
+        self.health = 120
+        self.max_health = 120
+        self.velocity = 0.5
+        self.damage = 8
+        self.cooldown = 1500 #1s entre chaque coup 
         
         image = self.image = pygame.image.load('asset/zombie.png') #L'image de nos monstres #ne pas enlever, sert de preset pour le calcul de rect #######################################################
         
         #Animations
-        reverse = self.motion_x > 0 # Pour l'orientation de l'image
+        reverse = self.motion_x < 0 # Pour l'orientation de l'image
         self.anim = {"walk":decoup_image("asset/golem_animation/Golem_1_walk.png",900,64,10,1,reverse),
                      "attack":decoup_image("asset/golem_animation/Golem_1_attack.png",900,64,10,1,reverse),
                      "hurt":decoup_image("asset/golem_animation/Golem_1_hurt.png",360,64,4,1, reverse),

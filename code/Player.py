@@ -5,12 +5,12 @@ class Player(pygame.sprite.Sprite) :
     def __init__(self,x,y,border_x,border_y,list_wall, group_monster, group_rampart,
                  group_wood,group_stone,time,play_joystick):
         super().__init__()
-        self.health = 500
+        self.health = 300
         self.max_health = 500
         self.last_time_hit = 0 #la dernière fois que le joueur a attaqué pour la gestion des coups.
-        self.cooldown = 1000
-        self.velocity = 3
-        self.damage = 5
+        self.cooldown = 600
+        self.velocity = 3.5
+        self.damage = 10
 
         self.play_joystick = play_joystick
 
@@ -135,7 +135,7 @@ class Player(pygame.sprite.Sprite) :
                     self.monster_atq.pop(monster)
             else:
                 monster.hurt(self.damage)
-                self.hurt(5) # Le joueur prends des dégats si il attaque le monstre
+                self.hurt(3) # Le joueur prends des dégats si il attaque le monstre
                 self.monster_atq[monster] = pygame.time.get_ticks()
 
 

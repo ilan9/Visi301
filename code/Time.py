@@ -7,7 +7,9 @@ class Time:
     def __init__(self):
         self.time_start = pygame.time.get_ticks() # Recupérer l'time
         self.time = pygame.time.get_ticks() - self.time_start # Avec ce calcul on obtient le temps pendant lequel le jeu à été lancer
-        self.time_phase = 30 * 1000 # Le temps d'une phase ??
+        self.time_day = 30 * 1000 # Le temps d'une phase
+        self.time_night = 60 * 1000
+        self.time_phase = self.time_day
         self.opacity = 80 # 0 pour le day et 150 pour la nuit
         # Pour gérer l'opacity en fonction de l'time 0 a midi mais plus sombre la nuit...
 
@@ -20,19 +22,22 @@ class Time:
 
 
     def change_phase(self):
-        self.phase +=1
-        self.day = self.phase % 2 == 1 
+        self.phase += 1
+        self.day = self.phase % 2 == 1
         if self.day:
             self.day_phase = "Jour"
             self.opacity = 0
-            Notif("    Phase Jour",3)
+            self.time_phase = self.time_day
+            Notif("    Phase Jour", 3)
         else:
             self.day_phase = "Nuit"
             self.opacity = 150
-            Notif("    Phase Nuit",1)
-        
+            self.time_phase = self.time_night
+            Notif("    Phase Nuit", 1)
+            
         self.tem = True
         
+                
 
     def update(self):
         self.time = pygame.time.get_ticks() - self.time_start
