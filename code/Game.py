@@ -166,11 +166,13 @@ class Game:
                             rampart.healing(2)
                         self.pieces.quantity -= 10
                 elif event.key == pygame.K_e:
-                    self.menu.open_menu()
+                    if self.player.islife:
+                        self.menu.open_menu()
                 elif event.key == pygame.K_t :
-                    tower_menu = distance(self.menu_tower_tab,self.player.rect.x,self.player.rect.y)
-                    if tower_menu:
-                        tower_menu.run()
+                    if self.player.islife:
+                        tower_menu = distance(self.menu_tower_tab,self.player.rect.x,self.player.rect.y)
+                        if tower_menu:
+                            tower_menu.run()
                 elif event.key == pygame.K_ESCAPE:
                     self.tuto.run() #Ouvrir le tuto
      
@@ -215,7 +217,7 @@ class Game:
         self.update_spawns(current_time)
 
         #Fin du jeu
-        if self.home.life <=0:
+        if self.home.life <=0 :
             self.running = False
         
     def render(self) :
@@ -224,7 +226,8 @@ class Game:
 
         # les entitées/sprites
         self.draw.sprite(self.layer_night,(0,0)) # Il fait plsu sombre la nuit
-        self.draw.sprite(self.player.image, self.camera.apply(self.player.rect.x, self.player.rect.y))
+        if self.player.islife:
+            self.draw.sprite(self.player.image, self.camera.apply(self.player.rect.x, self.player.rect.y))
 
         # les group de sprite
         self.draw.group_sprite(self.group_monster, self.camera)

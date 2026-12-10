@@ -1,11 +1,12 @@
 import pygame
 from Outils import decoup_image
+from Notif import Notif
 
 class Player(pygame.sprite.Sprite) :
     def __init__(self,x,y,border_x,border_y,list_wall, group_monster, group_rampart,
                  group_wood,group_stone,time,play_joystick):
         super().__init__()
-        self.health = 300
+        self.health = 15
         self.max_health = 500
         self.last_time_hit = 0 #la dernière fois que le joueur a attaqué pour la gestion des coups.
         self.cooldown = 600
@@ -46,6 +47,12 @@ class Player(pygame.sprite.Sprite) :
         self.stone_cooldown = 0
         self.time = time
 
+        #Gestion de la mort
+        self.islife = True
+        self.cpt_notif = 0 #Pour éviter le spam de notif
+        self.time_mort = 15
+  
+
         #Animation
         self.anim_type = "left"
         self.anim_jump = False
@@ -77,52 +84,55 @@ class Player(pygame.sprite.Sprite) :
         last_posx = self.rect.x
         last_posy = self.rect.y
 
+        if self.islife:
 
-        if (key[pygame.K_LEFT] or self.joy_ax<-0.1) and self.rect.x > 0 : ############ METTRE EN PARAM7TRE PLUTOT
-             velocity_x -= self.velocity
-             self.anim_type = "left"
-                
-        if (key[pygame.K_RIGHT] or self.joy_ax>0.1) and self.rect.x < self.border_x - self.image_width :############ METTRE EN PARAM7TRE PLUTOT
-            velocity_x += self.velocity
-            self.anim_type = "right"
-                
-        if (key[pygame.K_DOWN] or self.joy_ax1>0.1) and self.rect.y < self.border_y - self.image_height :############ METTRE EN PARAM7TRE PLUTOT
-            velocity_y += self.velocity
-            self.anim_type = "down"
-                
-        if (key[pygame.K_UP] or self.joy_ax1<-0.1) and self.rect.y > 0 :############ METTRE EN PARAM7TRE PLUTOT
-            velocity_y -= self.velocity 
-            self.anim_type = "up"
+            if (key[pygame.K_LEFT] or self.joy_ax<-0.1) and self.rect.x > 0 : ############ METTRE EN PARAM7TRE PLUTOT
+                velocity_x -= self.velocity
+                self.anim_type = "left"
+                    
+            if (key[pygame.K_RIGHT] or self.joy_ax>0.1) and self.rect.x < self.border_x - self.image_width :############ METTRE EN PARAM7TRE PLUTOT
+                velocity_x += self.velocity
+                self.anim_type = "right"
+                    
+            if (key[pygame.K_DOWN] or self.joy_ax1>0.1) and self.rect.y < self.border_y - self.image_height :############ METTRE EN PARAM7TRE PLUTOT
+                velocity_y += self.velocity
+                self.anim_type = "down"
+                    
+            if (key[pygame.K_UP] or self.joy_ax1<-0.1) and self.rect.y > 0 :############ METTRE EN PARAM7TRE PLUTOT
+                velocity_y -= self.velocity 
+                self.anim_type = "up"
 
-        if velocity_x != 0 and velocity_y != 0:
-            self.rect.x += velocity_x * 0.707 #Pour que les déplacement soit moins rapide en diagonnal
-            self.rect.y += velocity_y * 0.707
+            if velocity_x != 0 and velocity_y != 0:
+                self.rect.x += velocity_x * 0.707 #Pour que les déplacement soit moins rapide en diagonnal
+                self.rect.y += velocity_y * 0.707
+            else:
+                self.rect.x += velocity_x
+                self.rect.y += velocity_y
+
+
+            # test collision avec les murs, si ils se chevauche on annule le dernier mouv du joueur
+            #if pygame.sprite.spritecollideany(self,self.list_wall):
+            #    self.rect.x = last_posx
+            #    self.rect.y = last_posy
+
+            #Sauter par dessus les remparts
+            if self.collision_group(self.group_rampart): 
+                if not self.anim_jump:
+                    self.anim_progress = 2
+                self.anim_jump = True
+
+            # Attaquer les monstres
+            self.attack_monster()
+
+            if velocity_x != 0 or velocity_y != 0:
+                self.play_animations()
         else:
-            self.rect.x += velocity_x
-            self.rect.y += velocity_y
+            
+        # Mort
+            if pygame.time.get_ticks() - self.time_mort > 30000:
+                self.revive()
+            
 
-
-        # test collision avec les murs, si ils se chevauche on annule le dernier mouv du joueur
-        #if pygame.sprite.spritecollideany(self,self.list_wall):
-        #    self.rect.x = last_posx
-        #    self.rect.y = last_posy
-
-        #Sauter par dessus les remparts
-        if self.collision_group(self.group_rampart): 
-            if not self.anim_jump:
-                self.anim_progress = 2
-            self.anim_jump = True
-
-        # Attaquer les monstres
-        self.attack_monster()
-
-        if velocity_x != 0 or velocity_y != 0:
-            self.play_animations()
-
-        # Zone de farm
-        if self.time.day: #Si il fait jour le joueur peut récupérer des ressources
-            self.farm_time(self.group_wood,self.wood_cooldown,self.cooldown)
-            self.farm_time(self.group_stone,self.stone_cooldown,self.cooldown)
         
             
             
@@ -147,12 +157,25 @@ class Player(pygame.sprite.Sprite) :
         
     def hurt(self, damage):
         self.health -= damage
+        if self.health == 10:
+            Notif("10PV restant",0)
+        self.cpt_notif +=1
+        if self.cpt_notif ==25:
+            Notif("Le joueur subit des dégats",1)
+            self.cpt_notif = 0
         if self.health <= 0:
             self.dead()
     
     def dead(self):
-        print("Le joueur est mort !!!")
-        # Respawn dans 30 sec ??
+        Notif("Vous êtes mort. Spawn 30 sec.",0)
+        self.rect.x = 924
+        self.rect.y = 1036
+        self.time_mort = pygame.time.get_ticks()
+        self.islife = False
+
+    def revive(self):
+        self.health = 300
+        self.islife = True
     
     def play_animations(self):
         if pygame.time.get_ticks() - self.anim_time > self.cooldown_anim:

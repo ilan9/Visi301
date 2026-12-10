@@ -43,8 +43,8 @@ class Menu ():
             {"text": "Ameliorer\ntous les murs:\n -140$\n", "action": lambda : self.action.upgrade_all_ramparts(self.group_rampart)},
             {"text": "Soigner\ntous les murs:\n -80$\n", "action": lambda : self.action.heal_all_ramparts(self.group_rampart)},
             {"text": "Reconstruire\ntous les murs:\n -300$\n", "action": lambda : self.action.resurect_all_rampart(self.group_rampart)},
-            {"text": "Accélerer\n le joueur\n -50$", "action": lambda : self.action.accelerate_player(self.player)},
-            {"text": "Soigner\n le joueur\n -50$", "action": lambda : self.action.health_player(self.player)}
+            {"text": "Accélerer\n le joueur\n -50$\n", "action": lambda : self.action.accelerate_player(self.player)},
+            {"text": "Soigner\n le joueur\n -50$\n", "action": lambda : self.action.health_player(self.player)}
 
             #Text dynamique plus bas
 

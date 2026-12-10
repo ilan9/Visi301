@@ -15,7 +15,7 @@ class Notif (pygame.sprite.Sprite):
     @classmethod #Une methode qui n'a pas besoin d'objet
     def draw(cls,menu=False): #cls représente la class
         if menu :
-            draw_text_bg(cls.window,(28, 33, 43),pygame.Rect(880,35,250,50),"  Presse E ou Echap pour quitter",880,55,bd=True,color_bd=(100, 112, 130),text_size=12,notif=True)
+            draw_text_bg(cls.window,(28, 33, 43),pygame.Rect(875,35,250,50),"  Presse E ou Echap pour quitter",875,55,bd=True,color_bd=(100, 112, 130),text_size=12,notif=True)
         for notif in cls.group_notif:
             notif.verify_time()
             color_bd,color_bg = notif.choose_color()

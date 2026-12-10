@@ -13,6 +13,6 @@ while True:
     game = Game(window,running,play_joystick)
     game.run()
     score = game.time.phase
-    print("finn")
+    print("fin avec un score de: "+str((score-1)//2))
     mort = Ecran_Mort(window,score)
     mort.run()

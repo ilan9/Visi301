@@ -8,10 +8,14 @@ class Home(pygame.sprite.Sprite): # Elle doit hérite de sprite.Sprite car on ve
         self.life_max = 100 # en fonction du level de la maison ??
         self.level = 0
         self.rect : pygame.rect = rect
+        self.cpt_notif = 0
 
     def hurt(self,damage): #Pour que la maison perde des PV
         self.life -= damage
-        Notif("La maison subit des dégats : "+str(self.life),1)
+        self.cpt_notif +=1
+        if self.cpt_notif ==4:
+            Notif("La maison subit des dégats : "+str(self.life),1)
+            self.cpt_notif = 0
         if self.life <= 0 :
             print("Défaite la maison n'as plus de vie !!")
 

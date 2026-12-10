@@ -81,7 +81,7 @@ class Ecran_Mort(Acceuil) :
 
 
         police = pygame.font.SysFont("arial", 36, bold=True)
-        msg = "Vous avez survécu " +str(score//2-1)+" vagues !!"
+        msg = "Vous avez survécu " +str((score-1)//2)+" vagues !!"
 
         # Faire une ombre
         ombre = police.render(msg, True, (15, 20, 40))
