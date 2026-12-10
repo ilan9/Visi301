@@ -175,21 +175,19 @@ class Game:
                     self.tuto.run() #Ouvrir le tuto
      
     def update_spawns(self, current_time):
-        if self.time.phase % 2 == 0:
-            # Nuit 1 : Zombies
-            # Nuit 2 : Golems
+        if self.time.phase % 2 == 0:  # Pendant la nuit
             if (self.time.phase // 2) % 2 == 1:
                 delay = self.base_spawn_delay / (1.15 ** (self.time.phase / 2))
                 if current_time - self.last_spawn_time >= delay:
                     monster_spawner(self.group_monster, self.map_width, self.map_height, self.group_wall, self.home, self.group_wall_destructible, self.pieces)
                     self.last_spawn_time = current_time
             else:
-                # Les Golems sont beaucoup plus résistants : on espace 2,5x plus leur apparition
+                # Nuit paire
                 delay = (self.base_spawn_delay * 2.5) / (1.15 ** (self.time.phase / 2))
                 if current_time - self.last_spawn_time >= delay:
                     golem_spawner(self.group_monster, self.map_width, self.map_height, self.group_wall, self.home, self.group_wall_destructible, self.pieces)
                     self.last_spawn_time = current_time
-        else :
+        else:
             for monster in self.group_monster.sprites():
                 monster.dead_anim(False)
                        
