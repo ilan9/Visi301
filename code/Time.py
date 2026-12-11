@@ -7,7 +7,7 @@ class Time:
     def __init__(self):
         self.time_start = pygame.time.get_ticks() # Recupérer l'time
         self.time = pygame.time.get_ticks() - self.time_start # Avec ce calcul on obtient le temps pendant lequel le jeu à été lancer
-        self.time_day = 30 * 1000 # Le temps d'une phase
+        self.time_day = 15 * 1000 # Le temps d'une phase
         self.time_night = 60 * 1000
         self.time_phase = self.time_day
         self.opacity = 80 # 0 pour le day et 150 pour la nuit

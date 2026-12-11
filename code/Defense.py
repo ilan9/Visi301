@@ -45,7 +45,7 @@ class Canon(Defense) :
         self.level  = 1
         self.max_level = 5
         self.last_shoot_time = 0
-        self.shoot_delay = 1200
+        self.shoot_delay = 1800
         self.portee = 420
         
         self.type_munition = Boulet
@@ -222,7 +222,7 @@ class Boulet(Projectiles) :
         self.pos_y = self.rect.y
         
         self.velocity = 12
-        self.damage = 20 
+        self.damage = 60 
         
 class Laser(Projectiles) :
     def __init__(self, x, y, direction_x, direction_y):
@@ -236,4 +236,4 @@ class Laser(Projectiles) :
         self.pos_y = self.rect.y
         
         self.velocity = 16
-        self.damage = 15 
+        self.damage = 4

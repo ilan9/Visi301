@@ -16,3 +16,15 @@ while True:
     print("fin avec un score de: "+str((score-1)//2))
     mort = Ecran_Mort(window,score)
     mort.run()
+
+
+
+
+
+# Sous quel forme le projet POO...
+# Presentation du jeu
+# Demo
+# Probleme rencontré : ligne directrice absente, ajout un peu au hasard
+# Au stade ou on en est ajouter des monstres est facile car toutes nos classe sont faites mais
+#       on est arrivé a ce niveau que récemment on a donc 2 monstre et 2 tours
+# On vas modifier : l'optimisation qui est encore limite, l'équilibrage

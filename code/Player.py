@@ -6,8 +6,8 @@ class Player(pygame.sprite.Sprite) :
     def __init__(self,x,y,border_x,border_y,list_wall, group_monster, group_rampart,
                  group_wood,group_stone,time,play_joystick):
         super().__init__()
-        self.health = 15
-        self.max_health = 500
+        self.health = 300
+        self.max_health = 300
         self.last_time_hit = 0 #la dernière fois que le joueur a attaqué pour la gestion des coups.
         self.cooldown = 600
         self.velocity = 3.5
